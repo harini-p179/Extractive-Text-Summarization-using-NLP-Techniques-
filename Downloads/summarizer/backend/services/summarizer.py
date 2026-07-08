@@ -1,6 +1,7 @@
 from typing import Literal
 
 import networkx as nx
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -31,7 +32,7 @@ def _score_tfidf(tokens: list[list[str]]) -> list[float]:
     if len(docs) == 1:
         return [1.0]
 
-    centroid = matrix.mean(axis=0)
+    centroid = np.asarray(matrix.mean(axis=0))
     return cosine_similarity(matrix, centroid).flatten().tolist()
 
 
