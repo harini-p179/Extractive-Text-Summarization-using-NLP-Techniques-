@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import health, preprocess
+from routers import health, preprocess, summarize
 
 app = FastAPI(title="Extractive Text Summarizer API")
 
@@ -15,3 +15,4 @@ app.add_middleware(
 
 app.include_router(health.router, prefix="/api", tags=["health"])
 app.include_router(preprocess.router, prefix="/api", tags=["preprocess"])
+app.include_router(summarize.router, prefix="/api", tags=["summarize"])
